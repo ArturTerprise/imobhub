@@ -22,6 +22,17 @@ const destaques = [
 const novidades = [
   {
     quando: "Dezembro",
+    title: "WhatsApp do corretor para envio em massa",
+    description:
+      "Cadastre o WhatsApp do próprio corretor no imobHUB e dispare mensagens em massa para a carteira dele.",
+  },
+  {
+    quando: "Dezembro",
+    title: "Novas integrações: UAU e ClickSign",
+    description: "Conexão com o ERP UAU e assinatura de contratos pela ClickSign.",
+  },
+  {
+    quando: "Dezembro",
     title: "Conector de IA",
     description:
       "Pergunte ao imobHUB pelo Claude, com a permissão de quem conectou. Alterações saem como prévia e só valem depois de confirmadas.",

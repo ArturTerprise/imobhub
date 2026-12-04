@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Building2, MessageSquare, FileSignature, CreditCard, Code } from "lucide-react";
+import { Building2, MessageSquare, FileSignature, CreditCard, Code, Database } from "lucide-react";
 
 import imobitech from "@/assets/integrations/imobitech.png";
 import cub from "@/assets/integrations/cub.png";
@@ -14,8 +14,16 @@ import imoveis62 from "@/assets/integrations/62imoveis.png";
 import autentique from "@/assets/integrations/autentique.png";
 import d4sign from "@/assets/integrations/d4sign.png";
 import docusign from "@/assets/integrations/docusign.png";
+import clicksign from "@/assets/integrations/clicksign.svg";
 
-const integrationCategories = [
+type Integration = { name: string; logo?: string; comingSoon: boolean };
+
+const integrationCategories: {
+  title: string;
+  description: string;
+  icon: typeof Building2;
+  integrations: Integration[];
+}[] = [
   {
     title: "Portais Imobiliários",
     description: "Publique seus imóveis e receba leads automaticamente dos principais portais",
@@ -48,6 +56,7 @@ const integrationCategories = [
       { name: "Autentique", logo: autentique, comingSoon: false },
       { name: "DocuSign", logo: docusign, comingSoon: false },
       { name: "D4Sign", logo: d4sign, comingSoon: false },
+      { name: "ClickSign", logo: clicksign, comingSoon: false },
     ],
   },
   {
@@ -58,6 +67,12 @@ const integrationCategories = [
       { name: "Imobitech", logo: imobitech, comingSoon: false },
       { name: "CUB", logo: cub, comingSoon: false },
     ],
+  },
+  {
+    title: "ERP de construtoras",
+    description: "Conectado ao ERP que incorporadoras e construtoras já usam",
+    icon: Database,
+    integrations: [{ name: "UAU", comingSoon: false }],
   },
 ];
 
@@ -88,8 +103,7 @@ export function Integrations() {
               <span className="text-gradient">você já usa.</span>
             </h2>
             <p className="text-body-large max-w-2xl mx-auto">
-              Integrações prontas para usar com os principais portais de imóveis, 
-              redes sociais, assinadores digitais e sistemas de pagamento.
+              Portais, WhatsApp, Meta, assinatura digital, pagadoria e ERP, prontos para usar.
             </p>
           </motion.div>
 
@@ -133,11 +147,17 @@ export function Integrations() {
                         </span>
                       )}
                       <div className={`bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border flex items-center justify-center min-h-[100px] ${integration.comingSoon ? "border-accent/30 opacity-80" : "border-border/50 hover:border-accent/30"}`}>
-                        <img
-                          src={integration.logo}
-                          alt={integration.name}
-                          className={`max-h-20 w-auto max-w-full object-contain transition-all duration-300 ${integration.comingSoon ? "grayscale-0" : "grayscale group-hover:grayscale-0"}`}
-                        />
+                        {integration.logo ? (
+                          <img
+                            src={integration.logo}
+                            alt={integration.name}
+                            className={`max-h-20 w-auto max-w-full object-contain transition-all duration-300 ${integration.comingSoon ? "grayscale-0" : "grayscale group-hover:grayscale-0"}`}
+                          />
+                        ) : (
+                          <span className="text-2xl font-bold tracking-tight text-foreground/80">
+                            {integration.name}
+                          </span>
+                        )}
                       </div>
                       <p className="text-center text-sm text-muted-foreground mt-2 font-medium">
                         {integration.name}
