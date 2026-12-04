@@ -146,12 +146,12 @@ export function Integrations() {
                           Em breve
                         </span>
                       )}
-                      <div className={`bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border flex items-center justify-center min-h-[100px] ${integration.comingSoon ? "border-accent/30 opacity-80" : "border-border/50 hover:border-accent/30"}`}>
+                      <div className={`bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border flex items-center justify-center h-28 ${integration.comingSoon ? "border-accent/30 opacity-80" : "border-border/50 hover:border-accent/30"}`}>
                         {integration.logo ? (
                           <img
                             src={integration.logo}
                             alt={integration.name}
-                            className={`max-h-20 w-auto max-w-full object-contain transition-all duration-300 ${integration.comingSoon ? "grayscale-0" : "grayscale group-hover:grayscale-0"}`}
+                            className={`max-h-20 w-auto max-w-[70%] object-contain transition-all duration-300 ${integration.comingSoon ? "grayscale-0" : "grayscale group-hover:grayscale-0"}`}
                           />
                         ) : (
                           <span className="text-2xl font-bold tracking-tight text-foreground/80">
