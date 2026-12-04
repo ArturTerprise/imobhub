@@ -5,14 +5,7 @@ import {
   Globe,
   LayoutDashboard,
   FileText,
-  MessageCircle,
-  Zap,
-  BarChart3,
-  Users,
-  FileCheck,
-  Share2,
   Sparkles,
-  ArrowRight,
 } from "lucide-react";
 
 const mainFeatures = [
@@ -21,7 +14,7 @@ const mainFeatures = [
     title: "Site Imobiliário",
     subtitle: "Vitrine Digital",
     description:
-      "Design moderno, alta performance e totalmente integrado ao seu CRM. O primeiro passo para capturar seu cliente.",
+      "Rápido, bonito e alimentado pelo estoque do CRM. É onde o seu cliente chega.",
     color: "from-blue-500/20 to-cyan-500/20",
     aiPowered: false,
   },
@@ -30,7 +23,7 @@ const mainFeatures = [
     title: "Portal de Vendas",
     subtitle: "Secretaria Completa",
     description:
-      "O coração da sua operação. Controle total da secretaria de vendas, gestão de contratos e distribuição automática de leads.",
+      "Propostas, reservas, espelho de vendas, contratos e assinatura digital num só lugar.",
     color: "from-accent/20 to-orange-400/20",
     aiPowered: false,
   },
@@ -39,68 +32,48 @@ const mainFeatures = [
     title: "CRM Inteligente",
     subtitle: "Gestão de Leads",
     description:
-      "Acompanhe cada etapa do processo de vendas, do primeiro contato até a conversão. Nenhuma oportunidade perdida.",
+      "Cada negócio do primeiro contato à venda, com resumo e imóveis compatíveis sugeridos pela IA.",
     color: "from-emerald-500/20 to-green-500/20",
     aiPowered: true,
   },
 ];
 
-const additionalFeatures: {
-  icon: typeof Sparkles;
-  title: string;
-  description: string;
-  isNew: boolean;
-  href?: string;
-}[] = [
+const additionalFeatures = [
   {
-    icon: Sparkles,
-    title: "A IA chegou no imobHUB",
-    description:
-      "Descrição de anúncios, resumo de leads, match imóvel-cliente, análise de certidões e o agente no WhatsApp. São várias funções de IA nativas.",
-    isNew: true,
-    href: "#ia",
+    title: "Conversas",
+    description: "O WhatsApp da imobiliária dentro do CRM, com setores, transferência e histórico do lead.",
   },
   {
-    icon: MessageCircle,
-    title: "Fila de Distribuição",
-    description:
-      "Leads distribuídos automaticamente no WhatsApp dos corretores com filtros exclusivos.",
-    isNew: false,
+    title: "Fila de distribuição",
+    description: "Leads entregues no WhatsApp dos corretores, com filtros e prazo de primeiro atendimento.",
   },
   {
-    icon: FileCheck,
-    title: "Automação de Certidões",
-    description:
-      "Busca automática de certidões para imóveis de revenda. Sem processos manuais.",
-    isNew: false,
+    title: "Certidões automáticas",
+    description: "Todas as certidões da pessoa num clique, com análise por IA.",
   },
   {
-    icon: Zap,
-    title: "Gerador de PDF",
-    description:
-      "Crie materiais profissionais com detalhes e fotos dos empreendimentos automaticamente.",
-    isNew: false,
+    title: "PDF e materiais",
+    description: "Apresentação do imóvel com fotos e dados, gerada na hora.",
   },
   {
-    icon: Share2,
-    title: "Integrações Nativas",
-    description:
-      "Conectado aos principais portais, Facebook, WhatsApp e assinadores digitais.",
-    isNew: false,
+    title: "Financeiro e pagadoria",
+    description: "Contas a pagar e receber, recorrências, boletos e comissões.",
   },
   {
-    icon: Users,
-    title: "Controle de RH",
-    description:
-      "Módulo completo para gestão de equipes, comissões e performance.",
-    isNew: false,
+    title: "Locação",
+    description: "Contratos, cobranças e chamados da carteira de aluguel.",
   },
   {
-    icon: BarChart3,
-    title: "Dashboards Completos",
-    description:
-      "Relatórios e métricas em tempo real para decisões estratégicas ágeis.",
-    isNew: false,
+    title: "Equipe e acessos",
+    description: "Equipes, perfis de acesso, comissões e ausências programadas.",
+  },
+  {
+    title: "Dashboards",
+    description: "Metas contra realizado, origem dos leads e produtividade por corretor.",
+  },
+  {
+    title: "Integrações nativas",
+    description: "Portais, WhatsApp oficial, Meta Ads e assinatura digital.",
   },
 ];
 
@@ -128,8 +101,7 @@ export function Features() {
               <span className="text-gradient">Em um só lugar.</span>
             </h2>
             <p className="text-body-large max-w-2xl mx-auto">
-              Módulos integrados ou plataforma completa no formato SaaS. 
-              Você escolhe como usar.
+              Use a plataforma completa ou só os módulos de que precisa.
             </p>
           </motion.div>
 
@@ -154,7 +126,7 @@ export function Features() {
                 >
                   <feature.icon className="w-7 h-7 text-foreground" />
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-2 block">
+                <span className="text-sm font-medium text-accent mb-2 block">
                   {feature.subtitle}
                 </span>
                 <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
@@ -166,45 +138,19 @@ export function Features() {
           </div>
 
           {/* Additional Features Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {additionalFeatures.map((feature, index) => {
-              const Card = feature.href ? motion.a : motion.div;
-              return (
-                <Card
-                  key={index}
-                  {...(feature.href ? { href: feature.href } : {})}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + 0.05 * index }}
-                  className={`group flex items-start gap-4 p-6 rounded-xl bg-card border transition-colors relative ${
-                    feature.isNew
-                      ? "border-accent/40 hover:border-accent/60 shadow-sm shadow-accent/10"
-                      : "border-border/50 hover:border-accent/30"
-                  } ${feature.href ? "cursor-pointer" : ""}`}
-                >
-                  {feature.isNew && (
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full bg-accent text-white">
-                      Novo
-                    </span>
-                  )}
-                  <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${feature.isNew ? "bg-accent/15 text-accent" : "bg-accent/10 text-accent"}`}>
-                    <feature.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-1">{feature.title}</h4>
-                    <p className="text-sm text-muted-foreground">
-                      {feature.description}
-                    </p>
-                    {feature.href && (
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                        Ver as funções de IA
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    )}
-                  </div>
-                </Card>
-              );
-            })}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border/60">
+            {additionalFeatures.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.3 + 0.04 * index }}
+                className="py-5 border-b border-border/60"
+              >
+                <h4 className="font-semibold mb-1">{feature.title}</h4>
+                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

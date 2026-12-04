@@ -422,30 +422,21 @@ export function AIProduct() {
           transition={{ duration: 0.5 }}
           className="max-w-3xl mb-20"
         >
-          <p className={`${mono} flex items-center gap-2 text-xs tracking-[0.2em] text-violet-300/80 mb-5`}>
-            <span className="inline-block w-8 h-px bg-violet-400/50" />
-            INTELIGÊNCIA ARTIFICIAL · NATIVA NO IMOBHUB
-          </p>
           <h2 className={`${display} text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight mb-6`}>
             IA por dentro da
             <br />
-            operação <span className="text-violet-400">imobiliária.</span>
+            operação imobiliária.
           </h2>
           <p className="text-lg text-white/55 leading-relaxed">
-            Não é um chat genérico acoplado por fora. São modelos de linguagem
-            integrados ao imobHUB que você já usa — atuando em cada etapa do
-            processo, do cadastro do imóvel à análise documental do fechamento.
+            Integrada às telas que a equipe já usa, do cadastro do imóvel à
+            análise das certidões.
           </p>
         </motion.div>
 
         {/* — O LOOP em curva S — */}
         <div ref={loopRef} className="mb-28">
-          <p className={`${mono} text-xs tracking-[0.2em] text-violet-300/70 mb-2`}>
-            // O LOOP QUE MANTÉM TUDO VIVO
-          </p>
           <h3 className={`${display} text-2xl md:text-3xl font-bold mb-12 max-w-2xl`}>
-            Um áudio do corretor na rua vira sistema atualizado, agenda em dia e
-            IA mais inteligente.
+            Um áudio do corretor vira lead atualizado e agenda em dia.
           </h3>
 
           {/* Desktop: traçado serpenteado com nós ancorados */}
@@ -570,20 +561,6 @@ export function AIProduct() {
             </div>
           </div>
 
-          {/* Resultado do loop */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={loopInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 1.7, duration: 0.6 }}
-            className="mt-10 lg:mt-12 flex items-start gap-4 rounded-2xl border border-violet-400/25 bg-gradient-to-r from-violet-600/15 via-violet-600/5 to-transparent p-6"
-          >
-            <span className={`${display} text-3xl font-extrabold text-violet-400 leading-none`}>=</span>
-            <p className="text-base md:text-lg text-white/80 leading-relaxed">
-              Sistema sempre atualizado, gestão com{" "}
-              <span className="text-white font-semibold">visibilidade real</span> e corretores
-              assistidos em cada passo. <span className="text-violet-300">IA de verdade dentro da rotina da imobiliária</span> — não uma promessa de slide.
-            </p>
-          </motion.div>
         </div>
 
         {/* — Showcase interativo: função + janela do produto — */}
@@ -594,9 +571,6 @@ export function AIProduct() {
             animate={showInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5 }}
           >
-            <p className={`${mono} text-xs tracking-[0.2em] text-violet-300/70 mb-3`}>
-              // CINCO FUNÇÕES, DENTRO DAS TELAS DE SEMPRE
-            </p>
             <h3 className={`${display} text-2xl md:text-3xl font-bold text-white mb-6`}>
               A IA aparece onde o corretor já trabalha.
             </h3>
@@ -621,10 +595,7 @@ export function AIProduct() {
                       <feature.icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className={`${mono} text-[10px] tracking-wider ${isActive ? "text-violet-300" : "text-violet-300/50"}`}>
-                        {feature.tag}
-                      </span>
-                      <p className="font-semibold text-sm text-white mt-0.5">{feature.title}</p>
+                      <p className="font-semibold text-sm text-white mt-1.5">{feature.title}</p>
                       <AnimatePresence initial={false}>
                         {isActive && (
                           <motion.p
@@ -716,7 +687,6 @@ export function AIProduct() {
               <MessageCircle className="w-5 h-5" />
             </div>
             <div>
-              <p className={`${mono} text-[10px] tracking-wider text-violet-300/70 mb-0.5`}>// TAMBÉM NO WHATSAPP DO CORRETOR</p>
               <p className="font-semibold text-sm text-white">
                 O agente conversacional opera o CRM por linguagem natural
               </p>
@@ -742,18 +712,17 @@ export function AIProduct() {
             <div>
               <p className="font-semibold text-sm text-white">Modelo de consumo, com controle total</p>
               <p className="text-xs text-white/55 max-w-md">
-                Cada ação de IA debita créditos, com painel de acompanhamento em
-                tempo real e limites configuráveis por operação. Você paga pelo
-                uso, sem custo fixo embutido.
+                Cada ação de IA usa créditos, com consumo em tempo real e limites
+                por operação.
               </p>
             </div>
           </div>
           <Button
-            className={`${mono} rounded-full whitespace-nowrap bg-violet-500 hover:bg-violet-600 text-white border-0 text-xs tracking-wider uppercase`}
+            className="rounded-full whitespace-nowrap bg-violet-500 hover:bg-violet-600 text-white border-0"
             asChild
           >
             <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              Agendar Demo
+              Agendar demonstração
             </a>
           </Button>
         </motion.div>

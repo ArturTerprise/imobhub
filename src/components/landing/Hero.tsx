@@ -8,11 +8,10 @@ import { trackViewDemo } from "@/lib/analytics";
 import cidadeviva from "@/assets/clients/cidadeviva.png";
 import alfacenter from "@/assets/clients/alfacenter.png";
 import aevo from "@/assets/clients/aevo.png";
-import amiz from "@/assets/clients/amiz.png";
 
 const CALENDLY_LINK = "https://calendly.com/artur-terprise/30min";
 
-const clientLogos = [cidadeviva, alfacenter, aevo, amiz];
+const clientLogos = [cidadeviva, alfacenter, aevo];
 
 export function Hero() {
   const [showDemo, setShowDemo] = useState(false);
@@ -28,17 +27,15 @@ export function Hero() {
       <div className="container-custom relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <motion.div
+          <motion.a
+            href="#novidades"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-accent/10 border border-accent/20"
+            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-border bg-background/60 text-sm font-medium text-foreground/80 hover:border-accent/40 transition-colors"
           >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            <span className="text-sm font-medium text-foreground/80">
-              Agora com IA
-            </span>
-          </motion.div>
+            Novo: Conversas, match de imóveis e conector de IA
+          </motion.a>
 
           {/* Main Headline */}
           <motion.h1
@@ -60,10 +57,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-body-large max-w-2xl mx-auto mb-10"
           >
-            Feito para imobiliárias: o ecossistema completo que une CRM, site, portal
-            de vendas, automações e inteligência artificial em uma única plataforma.
-            Pensado para ser o sistema imobiliário mais completo do Brasil — simples
-            para você focar no que importa: fechar negócios.
+            CRM, WhatsApp, site, portal de vendas, financeiro e IA em uma plataforma
+            só, feita com imobiliárias e incorporadoras.
           </motion.p>
 
           {/* CTA Buttons */}

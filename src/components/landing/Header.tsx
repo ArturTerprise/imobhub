@@ -10,6 +10,7 @@ const CALENDLY_LINK = "https://calendly.com/artur-terprise/30min";
 
 const navItems = [
   { label: "Funcionalidades", href: "#features" },
+  { label: "Novidades", href: "#novidades" },
   { label: "IA", href: "#ia", highlight: true },
   { label: "Integrações", href: "#integrations" },
   { label: "Planos", href: "#planos" },

@@ -1,10 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  Chrome,
-  Globe,
   Puzzle,
-  MessageSquare,
   Building2,
   Sparkles,
   Search,
@@ -12,39 +9,28 @@ import {
   Send,
 } from "lucide-react";
 
-// lucide não tem glifos de marca para Edge/Firefox/Safari — usamos um ícone
-// neutro para esses e o de Chrome só onde ele realmente representa o navegador.
-const browsers = [
-  { name: "Chrome", icon: Chrome },
-  { name: "Edge", icon: Globe },
-  { name: "Firefox", icon: Globe },
-  { name: "Safari", icon: Globe },
-];
+const browsers = [{ name: "Chrome" }, { name: "Edge" }, { name: "Firefox" }, { name: "Safari" }];
 
 const features = [
   {
-    icon: UserPlus,
     title: "Lead direto da conversa",
     description:
-      "Identifica o contato no WhatsApp Web e cria ou sincroniza o lead no imobHUB com um clique — já na fase certa do funil.",
+      "Cria ou sincroniza o lead com um clique, já na fase certa do funil.",
   },
   {
-    icon: Search,
     title: "Estoque na ponta dos dedos",
     description:
-      "Busca inteligente no seu estoque sem sair da conversa. Encontre o imóvel ideal por bairro, preço ou tipo e envie o PDF na hora.",
+      "Busque por bairro, preço ou tipo e envie o PDF sem sair da conversa.",
   },
   {
-    icon: MessageSquare,
     title: "Respostas prontas e editáveis",
     description:
-      "Sugestões de resposta com os dados do imóvel já preenchidos. Edite e envie sem copiar e colar.",
+      "Sugestões com os dados do imóvel já preenchidos, para editar e enviar.",
   },
   {
-    icon: Building2,
     title: "Match de demandas",
     description:
-      "Transforma o pedido do cliente em uma demanda e cruza automaticamente com os imóveis disponíveis no seu estoque.",
+      "O pedido do cliente vira demanda e é cruzado com o seu estoque.",
   },
 ];
 
@@ -63,7 +49,6 @@ export function Extension() {
           className="text-center mb-14"
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium text-accent bg-accent/10 rounded-full">
-            <Puzzle className="w-4 h-4" />
             Extensão de Navegador
           </span>
           <h2 className="heading-section mb-6">
@@ -83,7 +68,6 @@ export function Extension() {
                 key={b.name}
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium"
               >
-                <b.icon className="w-4 h-4 text-accent" />
                 {b.name}
               </span>
             ))}
@@ -111,9 +95,6 @@ export function Extension() {
           >
             {features.map((feature) => (
               <div key={feature.title} className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <feature.icon className="w-5 h-5 text-accent" />
-                </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-1">{feature.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">

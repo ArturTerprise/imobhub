@@ -2,26 +2,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import {
-  UserPlus,
-  Search,
-  List,
-  ArrowRightLeft,
-  StickyNote,
-  CalendarPlus,
-  MessageSquarePlus,
-  CheckSquare,
   CalendarClock,
-  AlertCircle,
-  Eye,
-  BarChart2,
-  GitCompareArrows,
-  UserCheck,
   Building,
-  FileDown,
-  Landmark,
-  ListOrdered,
-  PenLine,
-  Sparkles,
   Bot,
   Zap,
   User,
@@ -34,97 +16,78 @@ const CALENDLY_LINK = "https://calendly.com/artur-terprise/30min";
 
 const agentFeatures = [
   {
-    icon: UserPlus,
     title: "Criar lead",
     description: "Cadastra novo lead no CRM já atribuído ao corretor, com nome, telefone, e-mail e origem.",
   },
   {
-    icon: Search,
     title: "Buscar lead",
     description: "Localiza qualquer lead por código, nome ou telefone do cliente.",
   },
   {
-    icon: List,
     title: "Listar meus leads",
     description: "Filtra e lista leads por status, data ou período. \"Meus leads em visita agendada\" ou \"leads de hoje\".",
   },
   {
-    icon: ArrowRightLeft,
     title: "Mover status",
     description: "Avança ou retrocede um lead no funil de vendas com um único comando.",
   },
   {
-    icon: StickyNote,
     title: "Adicionar nota",
     description: "Registra uma anotação em qualquer lead instantaneamente.",
   },
   {
-    icon: CalendarPlus,
     title: "Criar atividade",
     description: "Agenda tarefas com interpretação de datas relativas: \"amanhã às 10h\", \"sexta\".",
   },
   {
-    icon: MessageSquarePlus,
     title: "Registrar interação",
     description: "Um comando só: cria nota sobre o que aconteceu e já agenda a próxima atividade.",
   },
   {
-    icon: CheckSquare,
     title: "Concluir atividade",
     description: "Marca tarefas como concluídas por linguagem natural: \"concluí a ligação\", \"visita realizada\".",
   },
   {
-    icon: CalendarClock,
     title: "Atividades de hoje",
     description: "Lista tudo que vence no dia para o corretor não perder nenhum follow-up.",
   },
   {
-    icon: AlertCircle,
     title: "Atividades atrasadas",
     description: "Mostra tarefas vencidas que precisam de atenção imediata.",
   },
   {
-    icon: Eye,
     title: "Ver lead completo",
     description: "Exibe todos os detalhes, histórico e atividades de um lead em segundos.",
   },
   {
-    icon: BarChart2,
     title: "Ver dashboard",
     description: "KPIs gerais: total de leads, taxa de conversão, top corretores, leads por status.",
   },
   {
-    icon: GitCompareArrows,
     title: "Comparar performance",
     description: "Compara períodos ou corretores: \"equipe esse mês vs mês passado\", \"minha performance vs média\".",
   },
   {
-    icon: UserCheck,
     title: "Transferir lead",
     description: "Transfere lead para outro corretor. Disponível para gerentes e admins.",
   },
   {
-    icon: Building,
     title: "Buscar imóvel",
     description: "Localiza imóveis e captações no banco de dados da imobiliária.",
   },
   {
-    icon: FileDown,
     title: "Gerar PDF do imóvel",
     description: "Cria e envia o link do material de apresentação do imóvel direto para o cliente.",
   },
   {
-    icon: Landmark,
     title: "Buscar incorporadora",
     description: "Recupera contatos de construtoras e incorporadoras cadastradas no sistema.",
   },
   {
-    icon: ListOrdered,
     title: "Posição na fila",
     description: "Mostra a posição atual do corretor na fila de distribuição de leads.",
   },
   {
-    icon: PenLine,
     title: "Gerar mensagem para proprietário",
     description: "Cria texto profissional para enviar ao dono do imóvel com base no relato do corretor.",
   },
@@ -137,11 +100,11 @@ const personas = [
     icon: User,
     chat: [
       { from: "user", text: "Cria um lead: João Silva, (62) 99999-8888, interessado no Apto 302" },
-      { from: "bot", text: "✅ Lead criado e atribuído a você. João Silva está em Novo contato. Quer já criar uma atividade de boas-vindas?" },
+      { from: "bot", text: "Lead criado e atribuído a você. João Silva está em Novo contato. Quer já criar uma atividade de boas-vindas?" },
       { from: "user", text: "Meus leads com visita agendada pra hoje" },
-      { from: "bot", text: "📋 Você tem 3 visitas hoje:\n• 10h — Carlos Mendes (Apto 201)\n• 14h — Ana Souza (Casa 47)\n• 16h30 — Pedro Lima (Garden 03)" },
+      { from: "bot", text: "Você tem 3 visitas hoje:\n• 10h — Carlos Mendes (Apto 201)\n• 14h — Ana Souza (Casa 47)\n• 16h30 — Pedro Lima (Garden 03)" },
       { from: "user", text: "Visita com Carlos realizada, ele gostou mas vai pensar. Agenda follow-up pra quinta" },
-      { from: "bot", text: "📝 Nota registrada em Carlos Mendes. ✅ Follow-up agendado: quinta-feira, 08h." },
+      { from: "bot", text: "Nota registrada em Carlos Mendes. Follow-up agendado: quinta-feira, 08h." },
     ],
   },
   {
@@ -150,9 +113,9 @@ const personas = [
     icon: Users,
     chat: [
       { from: "user", text: "Como está a equipe esse mês?" },
-      { from: "bot", text: "📊 Equipe em junho:\n• 142 leads recebidos\n• Conversão 18% (+3 p.p. vs maio)\n• Top: Marina — 9 vendas" },
+      { from: "bot", text: "Equipe em junho:\n• 142 leads recebidos\n• Conversão 18% (+3 p.p. vs maio)\n• Top: Marina — 9 vendas" },
       { from: "user", text: "Com qual corretor devo me preocupar?" },
-      { from: "bot", text: "⚠️ Rafael Lima: 0 follow-ups em 5 dias e 7 leads parados em \"Novo contato\". Quer que eu redistribua os leads frios dele?" },
+      { from: "bot", text: "Rafael Lima: 0 follow-ups em 5 dias e 7 leads parados em \"Novo contato\". Quer que eu redistribua os leads frios dele?" },
     ],
   },
   {
@@ -161,9 +124,9 @@ const personas = [
     icon: Building,
     chat: [
       { from: "user", text: "Resumo da imobiliária no mês" },
-      { from: "bot", text: "🏢 Junho:\n• VGV R$ 4,2 mi (+12% vs maio)\n• 31 vendas · 480 leads\n• Ticket médio R$ 135 mil" },
+      { from: "bot", text: "Junho:\n• VGV R$ 4,2 mi (+12% vs maio)\n• 31 vendas · 480 leads\n• Ticket médio R$ 135 mil" },
       { from: "user", text: "De onde vieram os leads?" },
-      { from: "bot", text: "📈 Origem dos leads:\n• Meta Ads 38%\n• Portais 29%\n• Site próprio 21%\n• Indicação 12%" },
+      { from: "bot", text: "Origem dos leads:\n• Meta Ads 38%\n• Portais 29%\n• Site próprio 21%\n• Indicação 12%" },
     ],
   },
 ];
@@ -181,11 +144,6 @@ export function AIAgent() {
       id="ai-agent"
       className="section-padding bg-background relative overflow-hidden"
     >
-      {/* Background glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-      </div>
 
       <div className="container-custom relative z-10">
         <div ref={ref}>
@@ -196,19 +154,14 @@ export function AIAgent() {
             transition={{ duration: 0.5 }}
             className="text-center mb-20"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium text-accent bg-accent/10 rounded-full border border-accent/20">
-              <Sparkles className="w-4 h-4" />
-              Novo — Inteligência Artificial
-            </span>
             <h2 className="heading-section mb-6">
               Seu agente de IA no
               <br />
               <span className="text-gradient">WhatsApp do corretor.</span>
             </h2>
             <p className="text-body-large max-w-2xl mx-auto">
-              O corretor gerencia todo o CRM sem abrir o computador.{" "}
-              <strong className="text-foreground">19 comandos em linguagem natural</strong>, direto
-              pelo WhatsApp. Cria leads, agenda visitas, gera PDFs e muito mais — enquanto está na rua.
+              Corretor, gerente e diretoria usam o CRM pelo WhatsApp, por texto ou áudio,
+              com mais de 19 ações. Sem abrir o computador.
             </p>
           </motion.div>
 
@@ -244,8 +197,6 @@ export function AIAgent() {
 
               {/* Phone frame */}
               <div className="relative mx-auto max-w-sm">
-                {/* Glow behind phone */}
-                <div className="absolute inset-0 bg-accent/20 rounded-3xl blur-2xl scale-95" />
 
                 <div className="relative bg-card border border-border/60 rounded-3xl shadow-2xl overflow-hidden">
                   {/* WhatsApp header */}
@@ -256,9 +207,6 @@ export function AIAgent() {
                     <div>
                       <p className="text-white text-sm font-semibold">imobHUB IA</p>
                       <p className="text-green-200 text-xs">online</p>
-                    </div>
-                    <div className="ml-auto flex items-center gap-1">
-                      <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                     </div>
                   </div>
 
@@ -330,26 +278,22 @@ export function AIAgent() {
               className="space-y-5"
             >
               <h3 className="text-2xl font-bold mb-6">
-                O corretor nunca mais precisa <span className="text-accent">abrir o sistema</span> para atualizar um lead.
+                O corretor atualiza o lead sem abrir o sistema.
               </h3>
               {[
                 {
-                  icon: MessageSquarePlus,
                   title: "Linguagem natural",
                   desc: "Sem comandos técnicos. O corretor fala como se estivesse mandando mensagem para um colega.",
                 },
                 {
-                  icon: CalendarPlus,
                   title: "Datas inteligentes",
                   desc: "\"Amanhã às 10h\", \"sexta-feira\", \"daqui a 3 dias\" — o agente interpreta e agenda sozinho.",
                 },
                 {
-                  icon: Zap,
                   title: "Uma ação, tudo feito",
                   desc: "\"Visita realizada, cliente gostou, agenda retorno pra quinta\" — nota + atividade em um único comando.",
                 },
                 {
-                  icon: BarChart2,
                   title: "Gestão para gerentes",
                   desc: "Dashboards, comparativos de equipe e transferência de leads sem sair do WhatsApp.",
                 },
@@ -361,9 +305,6 @@ export function AIAgent() {
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
                   className="flex items-start gap-4"
                 >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
-                    <item.icon className="w-5 h-5" />
-                  </div>
                   <div>
                     <p className="font-semibold text-sm mb-0.5">{item.title}</p>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
@@ -391,29 +332,19 @@ export function AIAgent() {
             <h3 className="text-center text-xl font-semibold mb-2">
               19 ações disponíveis agora
             </h3>
-            <p className="text-center text-sm text-muted-foreground mb-10">
-              Todas acessíveis por linguagem natural, sem apps extras, sem treinamento.
+            <p className="text-center text-sm text-muted-foreground mb-8">
+              Em linguagem natural, sem app extra.
             </p>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {agentFeatures.map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + 0.04 * index }}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border/50 hover:border-accent/30 hover:shadow-sm transition-all duration-200"
+            <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
+              {agentFeatures.map((feature) => (
+                <span
+                  key={feature.title}
+                  title={feature.description}
+                  className="px-3 py-1.5 text-sm rounded-full border border-border/60 bg-card text-foreground/80"
                 >
-                  <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                    <feature.icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm leading-tight mb-0.5">{feature.title}</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </motion.div>
+                  {feature.title}
+                </span>
               ))}
             </div>
           </motion.div>
@@ -426,13 +357,10 @@ export function AIAgent() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 p-6 rounded-2xl bg-secondary/50 border border-border/50"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-accent" />
-              </div>
               <div>
-                <p className="font-semibold text-sm">Agente de IA disponível agora</p>
+                <p className="font-semibold text-sm">Cobrado por consumo</p>
                 <p className="text-xs text-muted-foreground">
-                  Add-on com custo adicional por consumo. Fale com nossa equipe para saber o valor para o tamanho da sua operação.
+                  Fale com a equipe para saber o valor para o tamanho da sua operação.
                 </p>
               </div>
             </div>
