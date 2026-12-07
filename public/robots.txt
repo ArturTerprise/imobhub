@@ -1,14 +1,19 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /tutoriais/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /tutoriais/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /tutoriais/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /tutoriais/
 
 User-agent: *
 Allow: /
+Disallow: /tutoriais/
